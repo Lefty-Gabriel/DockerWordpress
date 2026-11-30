@@ -142,8 +142,7 @@ Se esperaba que WordPress cargara desde el navegador, pudiera guardar contenido 
 - La inspección mostró ambos contenedores en la red del proyecto y dos volúmenes separados.
 - Después de ejecutar `down` y `up -d`, el estado de Compose volvió a mostrar ambos servicios en ejecución. Al consultar la entrada «Persistencia de datos», se conservaban su texto y su imagen.
 
-<img width="1916" height="1010" alt="Captura de pantalla 2026-11-29 182006" src="https://github.com/user-attachments/assets/e541e022-57b1-4aba-a048-665b7dcdd393" />
-
+<img width="1917" height="1021" alt="Captura de pantalla 2026-11-29 182014" src="https://github.com/user-attachments/assets/dd8c513f-195e-40ed-937b-1dab463e1454" />
 
 *Figura 11. Vista de la entrada usada para documentar la persistencia. El contenido de la imagen se cubrió para esta copia.*
 
