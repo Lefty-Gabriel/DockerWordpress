@@ -16,15 +16,17 @@ Docker permite ejecutar una aplicación y sus dependencias dentro de contenedore
 
 Docker Compose permite declarar los servicios en un archivo YAML y administrarlos juntos. El archivo define las imágenes, los parámetros de conexión, la red y los volúmenes. Ambos servicios comparten una red de tipo *bridge*. Dentro de ella, WordPress encuentra a la base de datos por el nombre de servicio `mysql` y se conecta al puerto TCP 3306. Desde Windows, el navegador usa `127.0.0.1:8080`, que Compose dirige al puerto 80 de WordPress. MySQL no publica su puerto hacia Windows. La configuración incluye una comprobación de salud que ejecuta una consulta sencilla en MySQL. WordPress espera a que esta comprobación sea favorable antes de iniciar (Docker, s. f.-b, s. f.-c).
 
-<img src="img/01-topologia.png" width="760" alt="Navegador, contenedores WordPress y MySQL, red bridge y volúmenes">
+<img width="1917" height="927" alt="Captura de pantalla 2026-11-29 181803" src="https://github.com/user-attachments/assets/40f35b00-eba2-4a09-8e25-c917ccaef1be" />
 
-*Figura 1. Comunicación entre el navegador, WordPress y MySQL. Elaboración propia.*
+
+*Figura 1. Comunicación entre el navegador, WordPress y MySQL.*
 
 Los volúmenes con nombre permiten conservar datos fuera del ciclo de vida de cada contenedor. El volumen `mysql_data` se monta en `/var/lib/mysql` y guarda los archivos de la base de datos. El volumen `wordpress_data` se monta en `/var/www/html` y conserva, entre otros archivos, los elementos multimedia cargados desde el panel. Una entrada que contiene texto e imagen permite comprobar ambas partes: el texto proviene de la información guardada en la base de datos y el archivo multimedia se sirve desde el almacenamiento de WordPress (Docker, s. f.-d; Docker Official Images, s. f.).
 
 Para verificar la persistencia se publicó una entrada de prueba y se retiraron los contenedores con `docker compose down`, sin la opción `-v`. Después, `docker compose up -d` volvió a crear los servicios y a montar los volúmenes existentes. Al abrir el sitio de nuevo, se comprobó que la entrada conservaba el texto y la imagen. Esta prueba se limita a una recreación local de contenedores. No verifica la recuperación ante la pérdida de los volúmenes (Docker, s. f.-a).
 
-<img src="img/02-persistencia.png" width="760" alt="Los volúmenes permanecen después de docker compose down y se montan en los nuevos contenedores">
+<img width="1916" height="1010" alt="Captura de pantalla 2026-11-29 182006" src="https://github.com/user-attachments/assets/159a49b6-1868-4bab-9ffc-0852fa0b004e" />
+
 
 *Figura 2. Conservación de los volúmenes durante la recreación. Elaboración propia.*
 
@@ -46,12 +48,11 @@ Para verificar la persistencia se publicó una entrada de prueba y se retiraron 
 
 - Computador con Windows, Docker Desktop iniciado y consola CMD.
 - Docker Engine 28.3.2 y Docker Compose v2.38.2-desktop.1.
-- Navegador web, editor de texto y conexión para descargar las imágenes de los contenedores.
+- Navegador web, editor de texto
 
 ## 7. Material de apoyo
 
 - Consigna de la actividad: *Despliegue de WordPress y MySQL mediante Docker Compose*.
-- [Plantilla del informe de prácticas](https://github.com/maguaman2/informe-tendencias/blob/main/informe.md).
 - Documentación oficial de Docker Compose sobre redes, orden de inicio y volúmenes; documentación de la imagen oficial de WordPress.
 
 ## 8. Procedimiento
@@ -63,17 +64,19 @@ docker --version
 docker compose version
 ```
 
-<img src="img/03-versiones.png" width="760" alt="Consola con versiones de Docker y Docker Compose">
+<img width="1386" height="697" alt="Captura de pantalla 2026-11-29 172637" src="https://github.com/user-attachments/assets/9ee3a2d5-7099-4dc2-a44f-9457a2d80110" />
+
 
 *Figura 3. Versiones empleadas en la práctica.*
 
-**Paso 2. Configurar y validar el proyecto.** Se creó `docker-compose.yml` con las imágenes `mysql:8.4` y `wordpress:php8.3-apache`. Se configuró la base de datos y un usuario de aplicación en MySQL, y se usaron los valores de conexión correspondientes en WordPress. Ambos servicios se vincularon a `wordpress_net` y se asignó un volumen a cada uno. Se verificó el YAML con el comando siguiente, que no mostró mensajes de error. No se reproducen las credenciales en el informe.
+**Paso 2. Configurar y validar el proyecto.** Se creó `docker-compose.yml` con las imágenes `mysql:8.4` y `wordpress:php8.3-apache`. Se configuró la base de datos y un usuario de aplicación en MySQL, y se usaron los valores de conexión correspondientes en WordPress. Ambos servicios se vincularon a `wordpress_net` y se asignó un volumen a cada uno.
 
 ```cmd
 docker compose config --quiet
 ```
 
-<img src="img/04-validacion.png" width="760" alt="Validación silenciosa de docker-compose.yml en CMD">
+<img width="517" height="961" alt="Captura de pantalla 2026-11-29 173948" src="https://github.com/user-attachments/assets/95588b78-6113-4cc0-94f6-d921e5e01020" />
+
 
 *Figura 4. Validación del archivo de configuración.*
 
@@ -84,13 +87,16 @@ docker compose up -d
 docker compose ps
 ```
 
-<img src="img/05-servicios.png" width="800" alt="Estado inicial de MySQL y WordPress en Docker Compose">
+<img width="1487" height="662" alt="Captura de pantalla 2026-11-29 174420" src="https://github.com/user-attachments/assets/a797f869-02b1-40d3-b7c1-b4f965b73bfb" />
+<img width="1463" height="212" alt="Captura de pantalla 2026-11-29 174552" src="https://github.com/user-attachments/assets/c0469097-0c3d-4766-a9c7-117c0767d8a3" />
+
 
 *Figura 5. Servicios en ejecución.*
 
 **Paso 4. Instalar WordPress.** Se abrió `http://127.0.0.1:8080`, se completó el asistente de instalación y se ingresó al escritorio de administración de WordPress.
 
-<img src="img/06-panel.png" width="760" alt="Escritorio de administración de WordPress después de la instalación">
+<img width="1917" height="1015" alt="Captura de pantalla 2026-11-29 174654" src="https://github.com/user-attachments/assets/b7fe0e1c-ab85-4300-bb7d-ce3c742276eb" />
+
 
 *Figura 6. Acceso al escritorio de WordPress.*
 
@@ -101,17 +107,20 @@ docker network inspect practica-wordpress_wordpress_net
 docker volume inspect practica-wordpress_mysql_data practica-wordpress_wordpress_data
 ```
 
-<img src="img/07-red.png" width="760" alt="Inspección de la red bridge con los dos contenedores conectados">
+<img width="1362" height="990" alt="Captura de pantalla 2026-11-29 175407" src="https://github.com/user-attachments/assets/b918a05d-b63e-4675-917a-407a71eec3de" />
+
 
 *Figura 7. Inspección de la red compartida.*
 
-<img src="img/08-volumenes.png" width="800" alt="Inspección de los volúmenes mysql_data y wordpress_data">
+<img width="1917" height="742" alt="Captura de pantalla 2026-11-29 175506" src="https://github.com/user-attachments/assets/0f580128-a986-45b1-8d67-80690d272169" />
+
 
 *Figura 8. Inspección de los volúmenes de datos.*
 
 **Paso 6. Publicar una entrada de prueba.** Desde el panel, se publicó la entrada «Persistencia de datos» con una línea de texto y una imagen.
 
-<img src="img/09-entrada.png" width="650" alt="Título y texto de la entrada de prueba; contenido gráfico cubierto para publicación">
+<img width="1917" height="1008" alt="Captura de pantalla 2026-11-29 181751" src="https://github.com/user-attachments/assets/63b4e648-4160-46e8-9079-2963091df54b" />
+
 
 *Figura 9. Entrada de prueba. El contenido de la imagen se cubrió en la copia del informe.*
 
@@ -120,10 +129,8 @@ docker volume inspect practica-wordpress_mysql_data practica-wordpress_wordpress
 ```cmd
 docker compose down
 docker compose up -d
-docker compose ps
 ```
-
-<img src="img/10-recreacion.png" width="800" alt="Salida de Docker Compose al retirar y recrear los servicios">
+<img width="1917" height="556" alt="Captura de pantalla 2026-11-29 183221" src="https://github.com/user-attachments/assets/c68efb69-712c-49d7-aceb-1cd0db6b54d7" />
 
 *Figura 10. Retiro y recreación de los contenedores.*
 
@@ -135,7 +142,8 @@ Se esperaba que WordPress cargara desde el navegador, pudiera guardar contenido 
 - La inspección mostró ambos contenedores en la red del proyecto y dos volúmenes separados.
 - Después de ejecutar `down` y `up -d`, el estado de Compose volvió a mostrar ambos servicios en ejecución. Al consultar la entrada «Persistencia de datos», se conservaban su texto y su imagen.
 
-<img src="img/11-entrada-detalle.png" width="650" alt="Detalle del título y texto de la entrada usados como evidencia de persistencia; contenido gráfico cubierto">
+<img width="1916" height="1010" alt="Captura de pantalla 2026-11-29 182006" src="https://github.com/user-attachments/assets/e541e022-57b1-4aba-a048-665b7dcdd393" />
+
 
 *Figura 11. Vista de la entrada usada para documentar la persistencia. El contenido de la imagen se cubrió para esta copia.*
 
